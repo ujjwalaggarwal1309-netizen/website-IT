@@ -13,11 +13,7 @@ add_action( 'wp_ajax_iths_filter_products', 'iths_filter_products_ajax' );
 add_action( 'wp_ajax_nopriv_iths_filter_products', 'iths_filter_products_ajax' );
 
 function iths_filter_products_ajax() {
-	// Verify nonce
-	if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'iths_archive_nonce' ) ) {
-		wp_send_json_error( 'Invalid nonce' );
-	}
-
+	// Public read-only catalog query (avoid nonce rejection on LiteSpeed-cached pages).
 	$args = array(
 		'post_type'      => 'products',
 		'post_status'    => 'publish',
@@ -122,6 +118,18 @@ function iths_filter_products_ajax() {
 			}
 		}
 		wp_reset_postdata();
+	} else {
+		?>
+		<div class="archive-empty">
+			<svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+			<h3><?php esc_html_e( 'No matching products found.', 'it-hardware-supply' ); ?></h3>
+			<p><?php esc_html_e( 'Try another OEM Part Number, remove one or more filters, or contact our sales engineers.', 'it-hardware-supply' ); ?></p>
+			<div class="empty-actions">
+				<button type="button" class="btn btn-outline" id="btn-empty-clear"><?php esc_html_e( 'Clear Filters', 'it-hardware-supply' ); ?></button>
+				<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn btn-primary"><?php esc_html_e( 'Talk to Sales', 'it-hardware-supply' ); ?></a>
+			</div>
+		</div>
+		<?php
 	}
 
 	$html = ob_get_clean();
@@ -157,7 +165,7 @@ function iths_filter_products_ajax() {
 function iths_search_join( $join, $query ) {
 	global $wpdb;
 	if ( $query->is_search() ) {
-		$join .= " LEFT JOIN {$wpdb->postmeta} pm_search ON ({$wpdb->posts}.ID = pm_search.post_id AND pm_search.meta_key IN ('iths_oem_part_number', 'iths_model_number')) ";
+		$join .= " LEFT JOIN {$wpdb->postmeta} pm_search ON ({$wpdb->posts}.ID = pm_search.post_id AND pm_search.meta_key IN ('iths_oem_part_number', 'iths_model_number', 'iths_product_type')) ";
 	}
 	return $join;
 }
@@ -165,13 +173,14 @@ function iths_search_join( $join, $query ) {
 function iths_search_where( $where, $query ) {
 	global $wpdb;
 	if ( $query->is_search() ) {
-		$search_term = $query->get('s');
-		$search_term_like = '%' . esc_sql( $wpdb->esc_like( $search_term ) ) . '%';
-		
+		$search_term      = $query->get( 's' );
+		$search_term_like = '%' . $wpdb->esc_like( $search_term ) . '%';
+		$meta_clause      = $wpdb->prepare( 'pm_search.meta_value LIKE %s', $search_term_like );
+
 		// Modify the WHERE clause to include our meta values
 		$where = preg_replace(
 			"/\(\s*{$wpdb->posts}\.post_title\s+LIKE\s*('[^']+')\s*\)/",
-			"({$wpdb->posts}.post_title LIKE $1) OR (pm_search.meta_value LIKE '{$search_term_like}')",
+			"({$wpdb->posts}.post_title LIKE $1) OR ({$meta_clause})",
 			$where
 		);
 	}
@@ -188,13 +197,13 @@ function iths_search_distinct( $distinct, $query ) {
 function iths_search_orderby( $orderby, $query ) {
 	global $wpdb;
 	if ( $query->is_search() ) {
-		$search_term = $query->get('s');
+		$search_term = $query->get( 's' );
 		// Give highest priority to EXACT OEM Part Number match, then EXACT Model, then LIKE matches.
-		$exact_oem = $wpdb->prepare( "pm_search.meta_value = %s AND pm_search.meta_key = 'iths_oem_part_number' DESC", $search_term );
-		$exact_model = $wpdb->prepare( "pm_search.meta_value = %s AND pm_search.meta_key = 'iths_model_number' DESC", $search_term );
-		$like_term = esc_sql( $wpdb->esc_like( $search_term ) );
-		
-		$orderby = "{$exact_oem}, {$exact_model}, {$wpdb->posts}.post_title LIKE '%{$like_term}%' DESC, {$wpdb->posts}.post_date DESC";
+		$exact_oem   = $wpdb->prepare( "(pm_search.meta_value = %s AND pm_search.meta_key = 'iths_oem_part_number') DESC", $search_term );
+		$exact_model = $wpdb->prepare( "(pm_search.meta_value = %s AND pm_search.meta_key = 'iths_model_number') DESC", $search_term );
+		$title_like  = $wpdb->prepare( "({$wpdb->posts}.post_title LIKE %s) DESC", '%' . $wpdb->esc_like( $search_term ) . '%' );
+
+		$orderby = "{$exact_oem}, {$exact_model}, {$title_like}, {$wpdb->posts}.post_date DESC";
 	}
 	return $orderby;
 }
@@ -203,10 +212,7 @@ add_action( 'wp_ajax_iths_search_suggestions', 'iths_search_suggestions_ajax' );
 add_action( 'wp_ajax_nopriv_iths_search_suggestions', 'iths_search_suggestions_ajax' );
 
 function iths_search_suggestions_ajax() {
-	if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'iths_archive_nonce' ) ) {
-		wp_send_json_error( 'Invalid nonce' );
-	}
-
+	// Public read-only catalog suggestions (avoid nonce rejection on LiteSpeed-cached pages).
 	$term = isset( $_POST['search'] ) ? sanitize_text_field( wp_unslash( $_POST['search'] ) ) : '';
 	if ( empty( $term ) ) {
 		wp_send_json_success( array() );

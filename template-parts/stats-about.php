@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 
 	<div class="container">
-		<div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+		<div class="stats-grid">
 
 			<div class="stat-card stat-card--large">
 				<div class="stat-card__icon" aria-hidden="true">

@@ -1,3 +1,7 @@
+html, body {
+	overflow-x: clip;
+	max-width: 100%;
+}
 @media (max-width: 1200px) {
 	/* 5-col categories → 3 columns on mid-desktop */
 	.category-grid--5 { grid-template-columns: repeat(3, 1fr); }
@@ -14,7 +18,9 @@
 	.industries-grid { grid-template-columns: repeat(2, 1fr); }
 	.category-grid--5 { grid-template-columns: repeat(2, 1fr); }
 	.feature-grid { grid-template-columns: repeat(2, 1fr); }
-	.stats-grid { grid-template-columns: repeat(2, 1fr); }
+	.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+	.stat-divider { display: none; }
+	.stat-card__value { white-space: normal; }
 	.why-choose-grid { grid-template-columns: repeat(2, 1fr); }
 	.products-sidebar { border-right: 0; border-bottom: 1px solid var(--color-border); position: static; }
 	.product-grid { grid-template-columns: repeat(2, 1fr); }
@@ -34,8 +40,7 @@
 
 	.container { width: min(100% - 20px, var(--container-width)); }
 	.nav-menu, .header-cta { display: none; }
-	.mobile-menu-toggle { display: block; }
-	.mobile-nav { display: block; }
+	.mobile-menu-toggle { display: inline-flex; }
 	.hero-section { padding: 64px 0; }
 	.hero-content h1 { font-size: 2.25rem; }
 	.hero-description { font-size: 0.9375rem; }
@@ -51,6 +56,10 @@
 	.brands-grid { gap: 10px; }
 	.brand-badge { min-width: 90px; padding: 12px 18px; }
 	.category-grid--5, .feature-grid, .mission-grid, .stats-grid, .footer-grid, .product-grid { grid-template-columns: 1fr; }
+	.stats-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+	.stat-divider { display: none; }
+	.stat-card { padding: 16px 12px; }
+	.stat-card__value { white-space: normal; }
 	.button-group { flex-direction: column; }
 	.products-layout { grid-template-columns: 1fr; }
 	.contact-layout { grid-template-columns: 1fr; }

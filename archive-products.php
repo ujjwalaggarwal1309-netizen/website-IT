@@ -11,10 +11,10 @@ get_header();
 $popular_searches_str = it_hardware_get_setting( 'popular_searches' );
 $popular_searches = array_filter( array_map( 'trim', explode( ',', $popular_searches_str ) ) );
 
-// Fetch terms for taxonomies
-$categories = get_terms( array( 'taxonomy' => 'product-category', 'hide_empty' => false ) );
-$brands     = get_terms( array( 'taxonomy' => 'product-brand', 'hide_empty' => false ) );
-$series     = get_terms( array( 'taxonomy' => 'product-series', 'hide_empty' => false ) );
+// Fetch terms for taxonomies (hide empty categories/brands/series)
+$categories = get_terms( array( 'taxonomy' => 'product-category', 'hide_empty' => true ) );
+$brands     = get_terms( array( 'taxonomy' => 'product-brand', 'hide_empty' => true ) );
+$series     = get_terms( array( 'taxonomy' => 'product-series', 'hide_empty' => true ) );
 
 global $wpdb;
 

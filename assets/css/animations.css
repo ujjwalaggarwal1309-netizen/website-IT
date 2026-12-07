@@ -3,7 +3,6 @@
 .js-enabled .card-premium,
 .js-enabled .stat-card,
 .js-enabled .cta-card,
-.js-enabled .site-footer,
 .js-enabled .product-card {
     opacity: 0;
     transform: translateY(24px);
@@ -63,7 +62,6 @@
     .js-enabled .card-premium,
     .js-enabled .stat-card,
     .js-enabled .cta-card,
-    .js-enabled .site-footer,
     .js-enabled .product-card,
     .js-enabled .motion-fade,
     .js-enabled .motion-slide-up,

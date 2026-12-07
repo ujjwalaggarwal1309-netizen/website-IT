@@ -214,6 +214,18 @@ while ( have_posts() ) : the_post();
 								</dd>
 							</div>
 						<?php endif; ?>
+						<?php if ( $model_number && $model_number !== $oem_pn ) : ?>
+							<div class="info-row">
+								<dt><?php esc_html_e( 'Model Number', 'it-hardware-supply' ); ?></dt>
+								<dd><?php echo esc_html( $model_number ); ?></dd>
+							</div>
+						<?php endif; ?>
+						<?php if ( $condition ) : ?>
+							<div class="info-row">
+								<dt><?php esc_html_e( 'Condition', 'it-hardware-supply' ); ?></dt>
+								<dd><?php echo esc_html( iths_translate_enum( $condition ) ); ?></dd>
+							</div>
+						<?php endif; ?>
 						<?php if ( $warranty ) : ?>
 							<div class="info-row">
 								<dt><?php esc_html_e( 'Warranty', 'it-hardware-supply' ); ?></dt>
@@ -222,7 +234,7 @@ while ( have_posts() ) : the_post();
 						<?php endif; ?>
 						<?php if ( $availability ) : ?>
 							<div class="info-row">
-								<dt><?php esc_html_e( 'Price', 'it-hardware-supply' ); ?></dt>
+								<dt><?php esc_html_e( 'Availability', 'it-hardware-supply' ); ?></dt>
 								<dd><?php echo esc_html( iths_translate_enum( $availability ) ); ?></dd>
 							</div>
 						<?php endif; ?>
@@ -250,18 +262,85 @@ while ( have_posts() ) : the_post();
 
 		</article>
 
-		<?php /* -- Product Overview & Specs -- */ ?>
-		<?php if ( $show_description || ! empty( $grouped_specs ) || ! empty( $features ) ) : ?>
-		<div class="product-details-section" style="padding: 60px 0; background: #fff;">
-			<div class="container">
+		<?php /* -- Product Overview, Specs, Features, Compatibility & Applications -- */ ?>
+		<?php if ( $show_description || ! empty( $grouped_specs ) || ! empty( $features ) || ! empty( $compatibility ) || ! empty( $applications ) ) : ?>
+		<div class="product-details-section">
+			<div class="container product-sections-layout">
+
 				<?php if ( $show_description ) : ?>
-					<div class="product-overview-content" style="max-width: 800px; margin-bottom: 40px;">
-						<h2 class="section-title" style="font-size: 24px; color: #1e293b; margin-bottom: 20px; font-weight: 700;"><?php esc_html_e( 'Product Overview', 'it-hardware-supply' ); ?></h2>
+					<section class="content-section card-section" aria-labelledby="section-overview-title">
+						<h2 id="section-overview-title"><?php esc_html_e( 'Product Overview', 'it-hardware-supply' ); ?></h2>
 						<div class="overview-text" style="color: #475569; line-height: 1.7;">
 							<?php echo wp_kses_post( $overview_content ); ?>
 						</div>
-					</div>
+					</section>
 				<?php endif; ?>
+
+				<?php if ( ! empty( $grouped_specs ) ) : ?>
+					<section class="content-section card-section" aria-labelledby="section-specs-title">
+						<h2 id="section-specs-title"><?php esc_html_e( 'Technical Specifications', 'it-hardware-supply' ); ?></h2>
+						<div class="enterprise-spec-table">
+							<?php foreach ( $grouped_specs as $group_name => $items ) : ?>
+								<div class="spec-row">
+									<div class="spec-group-name">
+										<h3><?php echo esc_html( $group_name ); ?></h3>
+									</div>
+									<div class="spec-items">
+										<?php foreach ( $items as $spec ) : ?>
+											<div class="spec-item">
+												<span class="spec-label"><?php echo esc_html( $spec['label'] ); ?></span>
+												<span class="spec-value"><?php echo esc_html( $spec['value'] ); ?></span>
+											</div>
+										<?php endforeach; ?>
+									</div>
+								</div>
+							<?php endforeach; ?>
+						</div>
+					</section>
+				<?php endif; ?>
+
+				<?php if ( ! empty( $features ) ) : ?>
+					<section class="content-section card-section" aria-labelledby="section-features-title">
+						<h2 id="section-features-title"><?php esc_html_e( 'Key Features', 'it-hardware-supply' ); ?></h2>
+						<div class="features-grid">
+							<?php foreach ( $features as $feature ) : ?>
+								<div class="feature-card">
+									<svg class="feature-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+									<span><?php echo esc_html( $feature ); ?></span>
+								</div>
+							<?php endforeach; ?>
+						</div>
+					</section>
+				<?php endif; ?>
+
+				<?php if ( ! empty( $compatibility ) ) : ?>
+					<section class="content-section card-section" aria-labelledby="section-compatibility-title">
+						<h2 id="section-compatibility-title"><?php esc_html_e( 'Compatible Servers &amp; Systems', 'it-hardware-supply' ); ?></h2>
+						<ul class="compatibility-list">
+							<?php foreach ( $compatibility as $system ) : ?>
+								<li>
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+									<span><?php echo esc_html( $system ); ?></span>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					</section>
+				<?php endif; ?>
+
+				<?php if ( ! empty( $applications ) ) : ?>
+					<section class="content-section card-section" aria-labelledby="section-applications-title">
+						<h2 id="section-applications-title"><?php esc_html_e( 'Applications', 'it-hardware-supply' ); ?></h2>
+						<div class="applications-grid">
+							<?php foreach ( $applications as $app ) : ?>
+								<div class="application-card">
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+									<span><?php echo esc_html( $app ); ?></span>
+								</div>
+							<?php endforeach; ?>
+						</div>
+					</section>
+				<?php endif; ?>
+
 			</div>
 		</div>
 		<?php endif; ?>

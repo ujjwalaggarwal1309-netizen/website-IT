@@ -74,6 +74,11 @@
 					esc_html( it_hardware_get_setting( 'company_name' ) )
 				);
 				?></p>
+				<nav class="footer-bottom-links" aria-label="<?php esc_attr_e( 'Legal links', 'it-hardware-supply' ); ?>">
+					<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy Policy', 'it-hardware-supply' ); ?></a>
+					<a href="<?php echo esc_url( home_url( '/terms-and-conditions/' ) ); ?>"><?php esc_html_e( 'Terms &amp; Conditions', 'it-hardware-supply' ); ?></a>
+					<a href="<?php echo esc_url( home_url( '/warranty-policy/' ) ); ?>"><?php esc_html_e( 'Warranty Policy', 'it-hardware-supply' ); ?></a>
+				</nav>
 			</div>
 		</div>
 	</footer>
@@ -81,7 +86,7 @@
 		<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/icons/arrow-up.svg' ); ?>" alt="Back to top" aria-hidden="true" />
 	</a>
 	<a class="floating-whatsapp" href="https://wa.me/<?php echo esc_attr( it_hardware_get_setting( 'whatsapp_number' ) ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Chat on WhatsApp', 'it-hardware-supply' ); ?>">
-		<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/icons/whatsapp.svg?v=' . time() ); ?>" alt="Chat on WhatsApp" />
+		<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/icons/whatsapp.svg' ); ?>" alt="Chat on WhatsApp" />
 	</a>
 </div>
 <?php wp_footer(); ?>

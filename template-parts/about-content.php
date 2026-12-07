@@ -311,6 +311,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<span>Supporting Businesses<br>Nationwide</span>
 					</div>
 				</div>
+				</div>
 			</div>
 		</div>
 	</section>

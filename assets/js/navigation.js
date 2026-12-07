@@ -38,6 +38,13 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // Close when clicking a link inside mobile nav
+    nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            closeNav();
+        });
+    });
+
     // Close on Escape key
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && nav.classList.contains('is-open')) {

@@ -86,6 +86,19 @@ function it_hardware_get_setting( $key ) {
 	);
 
 	$value = get_theme_mod( $key, $defaults[ $key ] ?? '' );
+
+	// Guard against known live Customizer typo or accidentally saved personal Gmail.
+	if ( 'company_name' === $key && is_string( $value ) ) {
+		$value = str_ireplace( 'INFINTY IT SOLUTIONS', 'Infinity IT Solutions', $value );
+		if ( '' === trim( $value ) ) {
+			$value = $defaults['company_name'];
+		}
+	}
+
+	if ( ( 'email' === $key || 'top_bar_email' === $key ) && is_string( $value ) && false !== stripos( $value, '@gmail.com' ) ) {
+		$value = $defaults[ $key ];
+	}
+
 	return $value;
 }
 

@@ -76,10 +76,38 @@
 				<?php echo esc_html( it_hardware_get_setting( 'header_cta_text' ) ); ?> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
 			</a>
 			<button class="mobile-menu-toggle" aria-label="<?php esc_attr_e( 'Open menu', 'it-hardware-supply' ); ?>" aria-expanded="false" aria-controls="mobile-nav">
-				<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/icons/menu.svg' ); ?>" alt="Open navigation menu" aria-hidden="true" />
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<line x1="3" y1="6" x2="21" y2="6"></line>
+					<line x1="3" y1="12" x2="21" y2="12"></line>
+					<line x1="3" y1="18" x2="21" y2="18"></line>
+				</svg>
 			</button>
 		</div>
+		<nav class="mobile-nav" id="mobile-nav" aria-hidden="true" aria-label="<?php esc_attr_e( 'Mobile navigation', 'it-hardware-supply' ); ?>">
+			<?php
+			$mobile_location = has_nav_menu( 'mobile' ) ? 'mobile' : 'primary';
+			if ( has_nav_menu( $mobile_location ) ) {
+				wp_nav_menu( array(
+					'theme_location' => $mobile_location,
+					'menu_class'     => 'mobile-menu',
+					'container'      => false,
+					'fallback_cb'    => false,
+				) );
+			} else {
+				?>
+				<ul class="mobile-menu">
+					<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'it-hardware-supply' ); ?></a></li>
+					<li><a href="<?php echo esc_url( get_post_type_archive_link( 'products' ) ?: home_url( '/products/' ) ); ?>"><?php esc_html_e( 'Products', 'it-hardware-supply' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>"><?php esc_html_e( 'About Us', 'it-hardware-supply' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'it-hardware-supply' ); ?></a></li>
+				</ul>
+				<?php
+			}
+			?>
+			<div class="mobile-nav__cta">
+				<a class="btn btn-primary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
+					<?php esc_html_e( 'Request a Quote', 'it-hardware-supply' ); ?>
+				</a>
+			</div>
+		</nav>
 	</header>
-	<nav class="mobile-nav" id="mobile-nav" aria-hidden="true" aria-label="<?php esc_attr_e( 'Mobile navigation', 'it-hardware-supply' ); ?>">
-		<?php wp_nav_menu( array( 'theme_location' => 'mobile', 'menu_class' => 'mobile-menu', 'fallback_cb' => false ) ); ?>
-	</nav>

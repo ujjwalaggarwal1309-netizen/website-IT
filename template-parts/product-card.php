@@ -34,12 +34,14 @@ $brand  = ( ! is_wp_error( $brands ) && ! empty( $brands ) ) ? reset( $brands ) 
 // Get OEM Part Number
 $oem_pn = get_post_meta( get_the_ID(), 'iths_oem_part_number', true );
 
-// Build the Enquire Now URL with product context.
-$enquire_url = add_query_arg(
-	'product',
-	rawurlencode( get_the_title() ),
-	home_url( '/contact/' )
+// Build the Enquire Now URL with product and OEM part number context.
+$enquire_args = array(
+	'product' => rawurlencode( get_the_title() ),
 );
+if ( ! empty( $oem_pn ) ) {
+	$enquire_args['pn'] = rawurlencode( $oem_pn );
+}
+$enquire_url = add_query_arg( $enquire_args, home_url( '/contact/' ) );
 ?>
 <article
 	class="product-card"

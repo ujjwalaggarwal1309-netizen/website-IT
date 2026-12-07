@@ -26,7 +26,7 @@ $archive_url    = get_post_type_archive_link( 'products' );
 $parent_terms = get_terms( array(
 	'taxonomy'   => 'product-category',
 	'parent'     => 0,
-	'hide_empty' => false,
+	'hide_empty' => true,
 	'orderby'    => 'name',
 	'order'      => 'ASC',
 ) );
@@ -59,7 +59,7 @@ if ( is_wp_error( $parent_terms ) || empty( $parent_terms ) ) {
 			$child_terms = get_terms( array(
 				'taxonomy'   => 'product-category',
 				'parent'     => $parent_term->term_id,
-				'hide_empty' => false,
+				'hide_empty' => true,
 				'orderby'    => 'name',
 			) );
 			$has_children   = ! is_wp_error( $child_terms ) && ! empty( $child_terms );

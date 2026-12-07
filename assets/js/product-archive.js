@@ -339,7 +339,13 @@
 			});
 
 			if (params.get('search')) {
-				$searchInput.val(params.get('search'));
+				const searchVal = params.get('search');
+				$searchInput.val(searchVal);
+				$('.popular-search-chip').each(function () {
+					if (String($(this).data('term')).toLowerCase() === searchVal.toLowerCase()) {
+						$(this).addClass('active');
+					}
+				});
 				hasParams = true;
 			}
 
@@ -485,6 +491,9 @@
 							const end = Math.min(page * perPage, response.data.count);
 							$showingCount.text(`Showing ${start}\u2013${end} of ${response.data.count} Products`);
 						}
+					} else {
+						$totalCount.text('Error Loading Products');
+						$showingCount.text('Please refresh and try again');
 					}
 				},
 				error: function (xhr, status) {
@@ -535,9 +544,10 @@
 			fetchProducts(1);
 		});
 
-		$('#btn-clear-filters, #btn-empty-clear').on('click', function () {
+		$(document).on('click', '#btn-clear-filters, #btn-empty-clear', function () {
 			$form.find('input[type="checkbox"]').prop('checked', false);
 			$searchInput.val('');
+			$('.popular-search-chip').removeClass('active');
 			fetchProducts(1);
 		});
 

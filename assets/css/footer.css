@@ -195,6 +195,23 @@
 	margin: 0;
 }
 
+.footer-bottom-links {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 20px;
+}
+
+.footer-bottom-links a {
+	font-size: 0.8125rem;
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.footer-bottom-links a:hover {
+	color: var(--color-accent);
+}
+
 /* ── Fixed floating buttons ──────────────────────────────────────────────── */
 .floating-whatsapp,
 .back-to-top {

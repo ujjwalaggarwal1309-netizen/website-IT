@@ -271,9 +271,23 @@
 /* ── Mobile menu ─────────────────────────────────────────────────────────── */
 .mobile-menu-toggle {
 	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	color: var(--color-primary-dark);
 	background: transparent;
 	border: 0;
 	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.mobile-menu-toggle svg,
+.mobile-menu-toggle img {
+	width: 24px;
+	height: 24px;
+	display: block;
 }
 
 .mobile-nav {
@@ -283,13 +297,23 @@
 	left: 0;
 	right: 0;
 	background: var(--color-background-white);
-	box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
-	padding: 16px 0;
+	box-shadow: 0 12px 28px rgba(16, 44, 122, 0.14);
+	border-top: 1px solid var(--color-border);
+	padding: 8px 0 20px;
 	z-index: 999;
 }
 
 .mobile-nav.is-open {
 	display: block;
+}
+
+.mobile-nav__cta {
+	padding: 16px 24px 0;
+}
+
+.mobile-nav__cta .btn {
+	width: 100%;
+	justify-content: center;
 }
 
 .mobile-menu {
@@ -363,6 +387,6 @@
 		display: none;
 	}
 	.mobile-menu-toggle {
-		display: block;
+		display: inline-flex;
 	}
 }

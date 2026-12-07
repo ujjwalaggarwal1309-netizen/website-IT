@@ -23,29 +23,46 @@
 			} );
 		} );
 
-		// Pre-fill subject based on ?product= query parameter
-		const urlParams = new URLSearchParams( window.location.search );
-		const productParam = urlParams.get( 'product' );
+		// Pre-fill subject and message based on ?product= and ?pn= query parameters
+		const urlParams     = new URLSearchParams( window.location.search );
+		const productParam  = ( urlParams.get( 'product' ) || '' ).trim();
+		const pnParam       = ( urlParams.get( 'pn' ) || '' ).trim();
 		const subjectSelect = document.getElementById( 'contact-subject' );
+		const messageField  = document.getElementById( 'contact-message' );
 
-		if ( productParam && subjectSelect ) {
-			// Check if option exists
+		if ( ( productParam || pnParam ) && subjectSelect ) {
+			const subjectText = productParam
+				? ( pnParam ? 'Enquiry: ' + productParam + ' (PN: ' + pnParam + ')' : 'Enquiry: ' + productParam )
+				: 'Enquiry: Part Number ' + pnParam;
+
 			let optionExists = false;
 			Array.from( subjectSelect.options ).forEach( function ( opt ) {
-				if ( opt.value === productParam ) {
+				if ( opt.value === subjectText || ( productParam && opt.value === productParam ) ) {
 					optionExists = true;
+					subjectSelect.value = opt.value;
 				}
 			} );
 
 			if ( ! optionExists ) {
 				const newOption = document.createElement( 'option' );
-				newOption.value = 'Enquiry: ' + productParam;
-				newOption.textContent = 'Enquiry: ' + productParam;
+				newOption.value = subjectText;
+				newOption.textContent = subjectText;
 				subjectSelect.appendChild( newOption );
 				subjectSelect.value = newOption.value;
-			} else {
-				subjectSelect.value = productParam;
 			}
+		}
+
+		if ( ( productParam || pnParam ) && messageField && ! messageField.value.trim() ) {
+			const lines = [];
+			if ( productParam ) {
+				lines.push( 'Product: ' + productParam );
+			}
+			if ( pnParam ) {
+				lines.push( 'OEM Part Number: ' + pnParam );
+			}
+			lines.push( 'Quantity required: ' );
+			lines.push( 'Additional details: ' );
+			messageField.value = lines.join( '\n' );
 		}
 
 		const form       = document.getElementById( 'contact-enquiry-form' );
